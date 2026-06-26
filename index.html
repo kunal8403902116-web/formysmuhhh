@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Smuhhh ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background: linear-gradient(
+135deg,
+#120012,
+#2b0038,
+#4d003d,
+#1a0018
+);
+overflow:hidden;
+color:white;
+height:100vh;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-2;
+}
+
+#stars{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(white 1px,transparent 1px);
+background-size:40px 40px;
+opacity:.4;
+animation:moveStars 60s linear infinite;
+}
+
+@keyframes moveStars{
+from{transform:translateY(0);}
+to{transform:translateY(1000px);}
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+font-size:50px;
+margin-bottom:10px;
+}
+
+h2{
+font-size:24px;
+font-weight:300;
+}
+
+.gift{
+
+font-size:120px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-25px);
+}
+
+}
+
+button{
+
+padding:14px 35px;
+border:none;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+background:#ff2e8a;
+color:white;
+
+}
+
+.slider{
+
+width:320px;
+height:420px;
+border-radius:25px;
+overflow:hidden;
+margin:20px auto;
+box-shadow:0 0 30px #ff2e8a;
+
+}
+
+.slider img{
+
+width:100%;
+height:100%;
+object-fit:cover;
+display:none;
+
+}
+
+.slider img.active{
+
+display:block;
+
+}
+
+.message{
+
+max-width:650px;
+font-size:20px;
+line-height:1.7;
+padding:20px;
+
+}
+
+.popup{
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+z-index:9999;
+position:fixed;
+width:90%;
+max-width:700px;
+color:white;
+padding:30px;
+line-height: 1.8;
+border-radius:20px;
+text-align:center;
+backdrop-filter: blur(18px);
+background: rgba(20,20,20,0.85);
+border: 1px solid rgba(255,255,255,0.3);
+box-shadow: 0 0 40px rgba(255,105,180,0.5);
+
+}
+
+.heart{
+
+position:fixed;
+bottom:-30px;
+font-size:25px;
+animation:heart 6s linear forwards;
+
+}
+
+@keyframes heart{
+
+to{
+
+transform:translateY(-120vh);
+opacity:0;
+
+}
+
+}
+#fireworks{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+}
+@keyframes sparkle{
+    0%{
+        opacity:0;
+        transform:scale(0);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(0);
+    }
+}
+.gift{
+    font-size:90px;
+    cursor:pointer;
+    transition:.5s;
+    animation:giftBounce 1.5s infinite;
+}
+
+.gift:hover{
+    transform:scale(1.15) rotate(5deg);
+    filter:drop-shadow(0 0 20px gold);
+}
+
+.gift.open{
+    animation:giftOpen .8s forwards;
+}
+
+@keyframes giftBounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+@keyframes giftOpen{
+    0%{transform:scale(1) rotate(0);}
+    50%{transform:scale(1.3) rotate(10deg);}
+    100%{
+        transform:scale(0);
+        opacity:0;
+    }
+}
+.title{
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #ff5ea8;
+    }
+
+    to{
+        text-shadow:0 0 20px #ff5ea8,
+        0 0 40px #ff5ea8,
+        0 0 60px #ff5ea8;
+    }
+}
+button{
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px hotpink;
+}
+
+</style>
+
+</head>
+
+<body>
+<canvas id="fireworks"></canvas>
+<div id="stars"></div>
+
+<div id="welcome" class="screen">
+
+<h2>✨ A Special Surprise ✨</h2>
+
+<h1>For my cute litte baby ❤️</h1>
+
+<p>Tap the Gift</p>
+
+<div id="gift" class="gift">🎁</div>
+
+</div>
+
+<div id="birthday" class="screen hidden">
+
+<h1>Happy Birthday ❤️</h1>
+
+<h2>My Lucky Charm ✨</h2>
+
+<div class="slider">
+
+<img src="photos/photo1.jpg" class="active">
+<img src="photos/photo2.jpg">
+<img src="photos/photo3.jpg">
+<img src="photos/photo4.jpg">
+<img src="photos/photo5.jpg">
+
+</div>
+
+<p class="message">
+
+Since you came into my life,
+everything became brighter.
+
+You are truly my Lucky Charm.
+
+Happy Birthday Smuhhh ❤️
+
+</p>
+
+<button id="letterBtn">
+Read My Letter 💌
+</button>
+
+</div>
+
+<div id="letter" class="popup hidden">
+
+<h2>Happy Birthday Gokhani Maa ❤️</h2>
+
+<p>
+
+Today is one of the most special days because it's the day my favorite person came into this world. I don't know how to explain how much you mean to me but every moment with you has made my life happier and brighter.
+
+Your smile has the power to make my worst days feel better and your presence makes everything beautiful. Thank you for always being yourself, for making me laugh and for becoming such an important part of my life.
+
+On your birthday I pray that you always stay healthy, happy, successful and surrounded by love. May every dream you have come true and may life always give you countless reasons to smile.
+
+No matter where life takes us I want you to remember one thing, you will always have a very special place in my heart. I promise to stand by your side, support you and celebrate every little happiness with you.
+
+You are not just my Lucky Charm, you are one of the best things that ever happened to me.
+
+Once again...
+
+✨ Happy Birthday my cutiepie ❤️ ✨
+
+May this year bring endless happiness, unforgettable memories and all the love you truly deserve.
+<p>
+Forever Yours ❤️
+
+<b>Cutu Baby</b>
+
+</p>
+
+<button onclick="closeLetter()">Close</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+let particles = [];
+
+function firework() {
+  let x = Math.random() * canvas.width;
+  let y = Math.random() * (canvas.height / 2);
+
+  for (let i = 0; i < 40; i++) {
+    particles.push({
+      x,
+      y,
+      dx: (Math.random() - 0.5) * 8,
+      dy: (Math.random() - 0.5) * 8,
+      life: 60,
+      color: `hsl(${Math.random() * 360},100%,60%)`
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+
+    p.x += p.dx;
+    p.y += p.dy;
+    p.life--;
+
+    if (p.life <= 0) {
+      particles.splice(i, 1);
+    }
+  });
+
+  requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+setInterval(firework, 2000);
+setInterval(() => {
+
+const s = document.createElement("div");
+
+s.innerHTML = "✨";
+
+s.style.position = "fixed";
+s.style.left = Math.random()*100+"vw";
+s.style.top = Math.random()*100+"vh";
+s.style.fontSize = (10+Math.random()*20)+"px";
+s.style.pointerEvents = "none";
+s.style.animation = "heart 3s linear";
+
+document.body.appendChild(s);
+
+setTimeout(()=>{
+s.remove();
+},3000);
+
+},500);
+const gift = document.getElementById("gift");
+const welcome = document.getElementById("welcome");
+const birthday = document.getElementById("birthday");
+const music = document.getElementById("music");
+const letter = document.getElementById("letter");
+const letterBtn = document.getElementById("letterBtn");
+
+gift.onclick = function () {
+
+    gift.classList.add("open");
+
+    setTimeout(function () {
+
+        welcome.classList.add("hidden");
+        birthday.classList.remove("hidden");
+        music.play();
+
+    }, 800);
+
+};
+
+letterBtn.onclick = function () {
+    letter.classList.remove("hidden");
+};
+
+function closeLetter() {
+    letter.classList.add("hidden");
+}
+
+let slides = document.querySelectorAll(".slider img");
+let current = 0;
+
+setInterval(function () {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+}, 3000);
+
+setInterval(function () {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function () {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
